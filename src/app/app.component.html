@@ -1,0 +1,190 @@
+<!-- <body>
+  <h1>{{locationsData?.LocationsName}}</h1>
+
+  <h1>{{locationsData?.DatasetDescription}}</h1>
+
+
+  <div>
+    <h3>選擇地區</h3>
+    @for (data1 of locationsData?.Location; track $index){
+    <button (click)="areaData(data1)">{{data1.LocationName}}</button>
+    }
+
+  </div>
+  <h3>選擇資訊</h3>
+  @for (data2 of locationArray?.WeatherElement ; track $index){
+  <button (click)="infoData(data2)">{{data2.ElementName}}</button>
+  }
+  @for (data3 of info?.Time;track $index ){
+
+  @if (data3.DataTime){
+  <h4>{{data3.DataTime}}</h4>}
+
+  @if (data3.StartTime){
+  <h4>{{data3.StartTime}}</h4>}
+
+  @for (data4 of data3.ElementValue; track $index){
+  溫度
+  @if (data4.Temperature){
+  <h4>{{data4.Temperature}}</h4>}
+  露點溫度
+  @if (data4.DewPoint){
+  <h4>{{data4.DewPoint}}</h4>}
+  相對溼度
+  @if (data4.RelativeHumidity){
+  <h4>{{data4.RelativeHumidity}}</h4>}
+  體感溫度
+  @if (data4.ApparentTemperature){
+  <h4>{{data4.ApparentTemperature}}</h4>}
+  舒適度指數
+  @if (data4.ComfortIndex){
+  <h4>{{data4.ComfortIndex}}<br>{{data4.ComfortIndexDescription}}</h4>}
+  風速
+  @if (data4.BeaufortScale){
+  <h4>{{data4.BeaufortScale}}蒲福風力等級<br>風速{{data4.WindSpeed}}m/s</h4>}
+  風向
+  @if (data4.WindDirection){
+  <h4>{{data4.WindDirection}}</h4>}
+  下雨機率
+  @if (data4.ProbabilityOfPrecipitation){
+  <h4>{{data4.ProbabilityOfPrecipitation}}</h4>}
+  現象
+  @if (data4.Weather){
+  <h4>天氣{{data4.Weather}}<br>天氣代碼{{data4.WeatherCode}}</h4>}
+  綜合描述
+  @if (data4.WeatherDescription){
+  <h4>{{data4.WeatherDescription}}</h4>}
+  }
+  }
+</body> -->
+
+
+
+<div class="weather-container">
+  <!-- 標題區塊 -->
+  <header class="weather-header">
+    <h1 class="main-title">{{locationsData?.LocationsName || '氣象預報'}}</h1>
+    <p class="subtitle">{{locationsData?.DatasetDescription || '請選擇下方區域與資訊查看即時預報'}}</p>
+  </header>
+
+  <main class="weather-content">
+    <!-- 步驟 1：選擇地區 -->
+    <section class="control-section">
+      <h3 class="section-title">
+        <span class="step-badge">1</span> 選擇地區
+      </h3>
+      <div class="button-group">
+        @for (data1 of locationsData?.Location; track $index){
+        <!-- 建議在 component 綁定 active 狀態，例如 [class.active]="currentLocation === data1" -->
+        <button class="btn btn-primary" (click)="areaData(data1)">
+          <span class="btn-text">{{data1.LocationName}}</span>
+        </button>
+        }
+      </div>
+    </section>
+
+    <!-- 步驟 2：選擇資訊 -->
+    <section class="control-section">
+      <h3 class="section-title">
+        <span class="step-badge">2</span> 選擇資訊
+      </h3>
+      <div class="button-group">
+        @for (data2 of locationArray?.WeatherElement ; track $index){
+        <!-- 建議在 component 綁定 active 狀態，例如 [class.active]="currentElement === data2" -->
+        <button class="btn btn-secondary" (click)="infoData(data2)">
+          <span class="btn-text">{{data2.ElementName}}</span>
+        </button>
+        }
+      </div>
+    </section>
+
+    <!-- 步驟 3：顯示結果資料 -->
+    <section class="result-section">
+      <div class="grid-layout">
+        @for (data3 of info?.Time; track $index){
+        <div class="weather-card">
+          <!-- 時間標頭 -->
+          <div class="card-time">
+            @if (data3.DataTime){ <span>{{data3.DataTime}}</span> }
+            @if (data3.StartTime){ <span>{{data3.StartTime}}</span> }
+          </div>
+
+          <!-- 數據內容 -->
+          <div class="card-body">
+            @for (data4 of data3.ElementValue; track $index){
+
+              <!-- 數值型資料 (溫度、濕度、機率等) -->
+              @if (data4.Temperature){
+                <div class="data-item highlight">
+                  <span class="label">溫度</span>
+                  <span class="value">{{data4.Temperature}}<span class="unit">°C</span></span>
+                </div>
+              }
+              @if (data4.DewPoint){
+                <div class="data-item">
+                  <span class="label">露點溫度</span>
+                  <span class="value">{{data4.DewPoint}}<span class="unit">°C</span></span>
+                </div>
+              }
+              @if (data4.RelativeHumidity){
+                <div class="data-item humidity">
+                  <span class="label">相對溼度</span>
+                  <span class="value">{{data4.RelativeHumidity}}<span class="unit">%</span></span>
+                </div>
+              }
+              @if (data4.ApparentTemperature){
+                <div class="data-item feeling">
+                  <span class="label">體感溫度</span>
+                  <span class="value">{{data4.ApparentTemperature}}<span class="unit">°C</span></span>
+                </div>
+              }
+              @if (data4.ProbabilityOfPrecipitation){
+                <div class="data-item rain">
+                  <span class="label">降雨機率</span>
+                  <span class="value">{{data4.ProbabilityOfPrecipitation}}<span class="unit">%</span></span>
+                </div>
+              }
+              @if (data4.WindDirection){
+                <div class="data-item">
+                  <span class="label">風向</span>
+                  <span class="value">{{data4.WindDirection}}</span>
+                </div>
+              }
+
+              <!-- 複合型描述資料 -->
+              @if (data4.ComfortIndex){
+                <div class="status-block comfort-block">
+                  <div class="label">舒適度指數</div>
+                  <div class="value-main">{{data4.ComfortIndex}}</div>
+                  <div class="desc">{{data4.ComfortIndexDescription}}</div>
+                </div>
+              }
+              @if (data4.BeaufortScale){
+                <div class="status-block wind-block">
+                  <div class="label">風速風力</div>
+                  <div class="value-main">{{data4.BeaufortScale}} <small class="unit-sm">級</small></div>
+                  <div class="desc">風速 {{data4.WindSpeed}} m/s</div>
+                </div>
+              }
+              @if (data4.Weather){
+                <div class="status-block highlight-block">
+                  <div class="label">天氣狀態</div>
+                  <div class="value-main">{{data4.Weather}}</div>
+                  <div class="desc">代碼: {{data4.WeatherCode}}</div>
+                </div>
+              }
+              @if (data4.WeatherDescription){
+                <div class="desc-block">
+                  <div class="label">綜合描述</div>
+                  <p class="desc-text">{{data4.WeatherDescription}}</p>
+                </div>
+              }
+
+            }
+          </div>
+        </div>
+        }
+      </div>
+    </section>
+  </main>
+</div>
